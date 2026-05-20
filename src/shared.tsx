@@ -225,7 +225,10 @@ export function Footer({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
           <div className="mt-7 flex flex-wrap justify-between gap-3 text-[11px] tracking-[0.04em]" style={{ color: C.dim }}>
-            <div>© 2026 Fernando Oliveira · KCasa (Factores Irreverentes Lda.)</div>
+            <div>
+              <div>© 2026 Fernando Oliveira · KCasa (Factores Irreverentes Lda.)</div>
+              <div className="mt-1">Website criado por <a href="https://captixy.com" target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>Captixy</a></div>
+            </div>
             <div>Intermediário de Crédito · BdP nº 4922</div>
           </div>
         </div>
@@ -279,7 +282,10 @@ export function Footer({ compact = false }: { compact?: boolean }) {
           ))}
         </div>
         <div className="mt-9 flex flex-col md:flex-row justify-between gap-3 text-[11px] tracking-[0.04em]" style={{ color: C.dim }}>
-          <div>© 2026 Fernando Oliveira · KCasa (Factores Irreverentes Lda.)</div>
+          <div>
+            <div>© 2026 Fernando Oliveira · KCasa (Factores Irreverentes Lda.)</div>
+            <div className="mt-1">Website criado por <a href="https://captixy.com" target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "none" }}>Captixy</a></div>
+          </div>
           <div>Intermediário de Crédito · BdP nº 4922</div>
         </div>
       </div>

@@ -7,6 +7,7 @@ export interface Property {
   type: string;
   area: string;
   link?: string;
+  videoUrl?: string;
 }
 
 export interface Testimonial {
@@ -28,6 +29,8 @@ export interface Post {
   img: string;
   featured?: boolean;
   body?: string;
+  type?: "text" | "video";
+  videoUrl?: string;
 }
 
 export interface Service {

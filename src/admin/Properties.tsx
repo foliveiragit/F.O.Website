@@ -5,7 +5,7 @@ import type { Property } from "../data/types";
 import { useTheme } from "./theme";
 import ImageInput from "./ImageInput";
 
-const EMPTY: Omit<Property, "id"> = { img: "", title: "", location: "", price: "", type: "", area: "", link: "" };
+const EMPTY: Omit<Property, "id"> = { img: "", title: "", location: "", price: "", type: "", area: "", link: "", videoUrl: "" };
 
 function Modal({
   title, data, onSave, onClose,
@@ -66,6 +66,14 @@ function Modal({
           <div>
             <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>Link do imóvel (opcional)</label>
             <input value={form.link ?? ""} onChange={set("link")} placeholder="https://..."
+              style={inputStyle}
+              onFocus={(e) => (e.currentTarget.style.borderColor = T.accent)}
+              onBlur={(e) => (e.currentTarget.style.borderColor = T.border)} />
+          </div>
+
+          <div>
+            <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>URL do vídeo (opcional, ex: YouTube)</label>
+            <input value={form.videoUrl ?? ""} onChange={set("videoUrl")} placeholder="https://www.youtube.com/watch?v=..."
               style={inputStyle}
               onFocus={(e) => (e.currentTarget.style.borderColor = T.accent)}
               onBlur={(e) => (e.currentTarget.style.borderColor = T.border)} />
@@ -153,7 +161,7 @@ export default function Properties() {
       {modal && (
         <Modal
           title={modal.mode === "add" ? "Novo imóvel" : "Editar imóvel"}
-          data={modal.mode === "edit" ? { img: modal.item.img, title: modal.item.title, location: modal.item.location, price: modal.item.price, type: modal.item.type, area: modal.item.area, link: modal.item.link ?? "" } : EMPTY}
+          data={modal.mode === "edit" ? { img: modal.item.img, title: modal.item.title, location: modal.item.location, price: modal.item.price, type: modal.item.type, area: modal.item.area, link: modal.item.link ?? "", videoUrl: modal.item.videoUrl ?? "" } : EMPTY}
           onSave={handleSave} onClose={() => setModal(null)}
         />
       )}

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Fernando Oliveira · Consultoria Imobiliária</title>
+  <meta name="description" content="Notas, guias e análises de mercado sobre crédito habitação, mediação imobiliária e investimento no Porto." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: oklch(0.18 0.01 250);
+      --bg-deep: oklch(0.15 0.01 250);
+      --bg-soft: oklch(0.22 0.01 250);
+      --gold: oklch(0.78 0.14 75);
+      --gold-deep: oklch(0.68 0.15 65);
+      --cream: oklch(0.96 0.01 80);
+      --dim: oklch(0.72 0.01 80 / 0.55);
+      --dim-strong: oklch(0.85 0.01 80 / 0.75);
+      --border: oklch(0.55 0.13 65 / 0.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--cream);
+      font-family: "Space Grotesk", -apple-system, sans-serif;
+      font-weight: 400; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { margin: 0; font-weight: 400; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    .serif { font-family: "Instrument Serif", serif; }
+    .mono-label {
+      font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
+
+    /* Wordmark */
+    .wm { display: inline-flex; align-items: baseline; font-size: 22px;
+      font-weight: 300; letter-spacing: -0.02em; color: var(--cream); line-height: 1; }
+    .wm .dot { width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold); margin: 0 8px 2px; display: inline-block;
+      animation: dotPulse 3s ease-in-out infinite;
+    }
+    .wm strong { font-weight: 500; }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 oklch(0.78 0.14 75 / 0.5); }
+      50% { box-shadow: 0 0 0 5px oklch(0.78 0.14 75 / 0); }
+    }
+
+    /* Nav */
+    nav.top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 22px 0; transition: background .4s, backdrop-filter .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.top.scrolled {
+      background: oklch(0.16 0.01 250 / 0.85);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+    nav.top .container { display: flex; align-items: center; justify-content: space-between; }
+    nav.top ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
+    nav.top ul a {
+      font-size: 13px; font-weight: 500; color: var(--dim-strong);
+      position: relative; transition: color .2s;
+    }
+    nav.top ul a:hover, nav.top ul a.current { color: var(--gold); }
+    nav.top ul a.current::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+    }
+    .cta {
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      color: white; border: 0; padding: 11px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 13px;
+      box-shadow: 0 6px 22px oklch(0.4 0.1 65 / 0.35);
+      transition: transform .25s, box-shadow .25s;
+      display: inline-block;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px oklch(0.4 0.1 65 / 0.5); }
+
+    /* Header */
+    .blog-head {
+      padding: 180px 0 60px; position: relative; overflow: hidden;
+    }
+    .blog-head::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.55 0.13 65 / 0.18), transparent 70%),
+        linear-gradient(180deg, var(--bg-deep), var(--bg));
+      pointer-events: none;
+    }
+    .blog-head .container { position: relative; z-index: 1; text-align: center; }
+    .blog-head .mono-label { display: block; margin-bottom: 22px; }
+    .blog-head h1 {
+      font-family: "Instrument Serif", serif; font-size: clamp(56px, 8vw, 112px);
+      line-height: 0.95; letter-spacing: -0.025em; color: var(--cream); max-width: 14ch; margin: 0 auto;
+    }
+    .blog-head h1 em { color: var(--gold); font-style: italic; }
+    .blog-head .sub { margin: 28px auto 0; max-width: 60ch; font-size: 18px;
+      line-height: 1.55; color: var(--dim-strong); }
+
+    /* Filters */
+    .filters {
+      padding: 40px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      padding: 9px 18px; border-radius: 999px; background: oklch(1 0 0 / 0.04);
+      border: 1px solid oklch(1 0 0 / 0.1); color: var(--dim-strong); font-size: 13px;
+      font-weight: 500; transition: all .25s;
+    }
+    .pill:hover { background: oklch(1 0 0 / 0.08); color: var(--cream); }
+    .pill.active {
+      background: oklch(0.55 0.13 65 / 0.18); border-color: var(--gold); color: var(--gold);
+    }
+    .pill .count {
+      font-size: 11px; color: var(--dim); margin-left: 6px; font-variant-numeric: tabular-nums;
+    }
+    .pill.active .count { color: oklch(0.78 0.14 75 / 0.7); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(30px);
+      transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Featured */
+    .featured {
+      padding: 80px 0;
+    }
+    .featured-card {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;
+      padding: 32px; border: 1px solid var(--border); border-radius: 20px;
+      background: linear-gradient(135deg, var(--bg-soft), var(--bg-deep));
+      position: relative; overflow: hidden;
+    }
+    .featured-card::before {
+      content: ''; position: absolute; top: -50%; right: -10%; width: 60%; height: 200%;
+      background: radial-gradient(ellipse, oklch(0.55 0.13 65 / 0.1), transparent 60%);
+      pointer-events: none;
+    }
+    .featured-img {
+      position: relative; aspect-ratio: 5/4; border-radius: 14px; overflow: hidden;
+      background: var(--bg-deep);
+    }
+    .featured-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1s ease;
+    }
+    .featured-card:hover .featured-img img { transform: scale(1.04); }
+    .featured-img .badge {
+      position: absolute; top: 18px; left: 18px;
+      padding: 6px 12px; border-radius: 999px;
+      background: oklch(0.55 0.13 65 / 0.95); color: white;
+      font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .featured-meta {
+      display: flex; gap: 14px; align-items: center; font-size: 11px;
+      color: var(--dim); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .featured-meta .cat { color: var(--gold); }
+    .featured-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--dim); }
+    .featured-text h2 {
+      font-family: "Instrument Serif", serif; font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.02; letter-spacing: -0.02em; color: var(--cream); margin-bottom: 22px;
+    }
+    .featured-text h2 em { font-style: italic; color: var(--gold); }
+    .featured-text .lede { font-size: 16px; line-height: 1.65; color: var(--dim-strong); margin-bottom: 28px;
+      max-width: 50ch; }
+    .featured-author { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Instrument Serif", serif; font-size: 16px; color: white;
+      font-style: italic;
+    }
+    .featured-author .n { font-size: 14px; color: var(--cream); font-weight: 500; }
+    .featured-author .r { font-size: 11px; color: var(--dim); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-top: 2px; }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--gold); font-size: 13px; font-weight: 500;
+      transition: gap .25s;
+    }
+    .read-more:hover { gap: 14px; }
+
+    /* Posts grid */
+    .posts { padding: 60px 0 140px; }
+    .posts-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 56px; padding-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .posts-head h2 {
+      font-family: "Instrument Serif", serif; font-size: 40px; color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+    .posts-head .meta { font-size: 13px; color: var(--dim); }
+
+    .posts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px;
+    }
+    .post {
+      cursor: pointer; transition: transform .4s;
+    }
+    .post:hover { transform: translateY(-4px); }
+    .post-img {
+      position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+      background: var(--bg-soft); margin-bottom: 22px;
+    }
+    .post-img img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease;
+    }
+    .post:hover .post-img img { transform: scale(1.06); }
+    .post-img .cat {
+      position: absolute; top: 14px; left: 14px;
+      padding: 5px 10px; border-radius: 999px;
+      background: oklch(0.15 0.01 250 / 0.85); color: var(--gold);
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .post-meta {
+      display: flex; gap: 10px; align-items: center; font-size: 11px;
+      color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .post-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--dim); }
+    .post h3 {
+      font-family: "Instrument Serif", serif; font-size: 26px; line-height: 1.15;
+      color: var(--cream); margin-bottom: 12px;
+      transition: color .25s;
+    }
+    .post:hover h3 { color: var(--gold); }
+    .post p { font-size: 14px; line-height: 1.6; color: var(--dim-strong); }
+    .post .footer-row {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .post .author { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--dim-strong); }
+    .post .avatar-sm {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Instrument Serif", serif; font-size: 11px; color: white;
+      font-style: italic;
+    }
+    .post .arrow { color: var(--gold); font-size: 14px; transition: transform .25s; }
+    .post:hover .arrow { transform: translateX(4px); }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 80px 0;
+      color: var(--dim); font-size: 14px;
+    }
+
+    /* Newsletter */
+    .news {
+      padding: 100px 0; background: var(--bg-deep);
+      border-block: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .news::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 60% at 50% 50%, oklch(0.55 0.13 65 / 0.1), transparent 70%);
+    }
+    .news .container { position: relative; text-align: center; max-width: 640px; }
+    .news h2 {
+      font-family: "Instrument Serif", serif; font-size: clamp(40px, 5vw, 64px);
+      line-height: 1; color: var(--cream); margin-bottom: 18px; letter-spacing: -0.02em;
+    }
+    .news h2 em { color: var(--gold); font-style: italic; }
+    .news p { color: var(--dim-strong); font-size: 16px; line-height: 1.55; margin-bottom: 36px; }
+    .news form {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto;
+    }
+    .news input {
+      flex: 1; background: var(--bg); border: 1px solid var(--border);
+      color: var(--cream); padding: 14px 18px; border-radius: 999px;
+      font: inherit; font-size: 14px; transition: border-color .25s;
+    }
+    .news input:focus { outline: none; border-color: var(--gold); }
+    .news button {
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      color: white; border: 0; padding: 14px 28px; border-radius: 999px;
+      font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: transform .25s;
+    }
+    .news button:hover { transform: translateY(-2px); }
+    .news .priv { margin-top: 14px; font-size: 11px; color: var(--dim); letter-spacing: 0.06em; }
+
+    /* Footer (compact) */
+    footer {
+      background: var(--bg); padding: 60px 0 40px; border-top: 1px solid var(--border);
+    }
+    footer .grid {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 24px;
+    }
+    footer .links { display: flex; gap: 28px; }
+    footer .links a { font-size: 13px; color: var(--dim-strong); transition: color .2s; }
+    footer .links a:hover { color: var(--gold); }
+    footer .legal {
+      margin-top: 28px; display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--dim); letter-spacing: 0.04em; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Progress */
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-deep));
+      transform-origin: left; transform: scaleX(0); transition: transform .08s linear;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container { padding: 0 24px; }
+      nav.top ul { display: none; }
+      .featured-card { grid-template-columns: 1fr; gap: 28px; padding: 18px; }
+      .posts-grid { grid-template-columns: 1fr; gap: 40px; }
+      .posts-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .news form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- Nav -->
+  <nav class="top" id="nav">
+    <div class="container">
+      <a href="Website.html" class="wm">fernando<span class="dot"></span><strong>oliveira</strong></a>
+      <ul>
+        <li><a href="Website.html#services">Serviços</a></li>
+        <li><a href="Website.html#about">Sobre</a></li>
+        <li><a href="Website.html#properties">Imóveis</a></li>
+        <li><a href="Blog.html" class="current">Blog</a></li>
+      </ul>
+      <a href="Website.html#contact" class="cta">Contactar</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="blog-head">
+    <div class="container">
+      <span class="mono-label">Notas & análises</span>
+      <h1>Conversas <em>sobre casa</em>, em texto.</h1>
+      <p class="sub">Guias práticos, análises de mercado e histórias de processos reais — para quem está a pensar em comprar, vender ou refinanciar.</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <div class="filters container" id="filters">
+    <button class="pill active" data-cat="all">Todos <span class="count" data-c="all"></span></button>
+    <button class="pill" data-cat="credito">Crédito <span class="count" data-c="credito"></span></button>
+    <button class="pill" data-cat="mercado">Mercado <span class="count" data-c="mercado"></span></button>
+    <button class="pill" data-cat="guias">Guias <span class="count" data-c="guias"></span></button>
+    <button class="pill" data-cat="investimento">Investimento <span class="count" data-c="investimento"></span></button>
+    <button class="pill" data-cat="historias">Histórias</button>
+  </div>
+
+  <!-- Featured -->
+  <section class="featured">
+    <div class="container">
+      <div class="featured-card reveal">
+        <div class="featured-img">
+          <span class="badge">Em destaque</span>
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=85&w=1600&auto=format&fit=crop" alt="" />
+        </div>
+        <div class="featured-text">
+          <div class="featured-meta">
+            <span class="cat">Crédito habitação</span>
+            <span class="dot"></span>
+            <span>12 min de leitura</span>
+            <span class="dot"></span>
+            <span>04 Mai 2026</span>
+          </div>
+          <h2>Taxas Euribor a descer: <em>vale a pena</em> transferir o crédito agora?</h2>
+          <p class="lede">Em maio de 2026, com a Euribor a 12 meses abaixo dos 2,3%, muitos contratos antigos passaram a ser candidatos óbvios a refinanciamento. Mas nem todos. Aqui está o que olhar antes de marcar reunião com um banco — ou comigo.</p>
+          <div class="featured-author">
+            <div class="avatar">f</div>
+            <div>
+              <div class="n">Fernando Oliveira</div>
+              <div class="r">Consultor · BdP nº 4922</div>
+            </div>
+          </div>
+          <a href="#" class="read-more">Ler artigo completo →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section class="posts">
+    <div class="container">
+      <div class="posts-head reveal">
+        <h2>Artigos recentes</h2>
+        <div class="meta"><span id="postCount">9</span> publicações</div>
+      </div>
+      <div class="posts-grid" id="postsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="news">
+    <div class="container">
+      <h2>Uma <em>nota por mês</em>, no seu email.</h2>
+      <p>Análises de mercado, atualizações de Euribor, um imóvel que vale a pena. Nada mais. Cancela quando quiser.</p>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrito ✓'; this.querySelector('button').disabled=true;">
+        <input type="email" placeholder="seu@email.com" required />
+        <button type="submit">Subscrever →</button>
+      </form>
+      <p class="priv">Sem spam. Sem partilha de dados. Apenas uma nota, no primeiro dia útil do mês.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <a href="Website.html" class="wm">fernando<span class="dot"></span><strong>oliveira</strong></a>
+        <div class="links">
+          <a href="Website.html#services">Serviços</a>
+          <a href="Website.html#about">Sobre</a>
+          <a href="Blog.html">Blog</a>
+          <a href="Website.html#contact">Contacto</a>
+        </div>
+      </div>
+      <div class="legal">
+        <div>© 2026 Fernando Oliveira · KCasa (Factores Irreverentes Lda.)</div>
+        <div>Intermediário de Crédito · BdP nº 4922</div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Progress + nav scroll state
+  const prog = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  function onScroll() {
+    const d = document.documentElement;
+    const p = d.scrollTop / (d.scrollHeight - d.clientHeight);
+    prog.style.transform = `scaleX(${p})`;
+    nav.classList.toggle('scrolled', d.scrollTop > 60);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Posts data
+  const POSTS = [
+    {
+      cat: 'credito', catLabel: 'Crédito',
+      title: 'Spread, TAEG, MTIC: o que olhar primeiro numa simulação',
+      excerpt: 'Três siglas que decidem quanto vai pagar a mais — e quase ninguém compara da forma certa.',
+      date: '28 Abr 2026', read: '7 min',
+      img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'mercado', catLabel: 'Mercado',
+      title: 'O Porto em 2026: zonas que ainda não chegaram ao teto',
+      excerpt: 'Análise por freguesia: onde os preços por m² ainda têm folga e onde já estão saturados.',
+      date: '22 Abr 2026', read: '10 min',
+      img: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'guias', catLabel: 'Guia',
+      title: 'Primeira casa: o checklist completo antes da escritura',
+      excerpt: 'IMT, IMI, IS, certificado energético, vistoria. A ordem em que se trata de tudo, sem surpresas.',
+      date: '15 Abr 2026', read: '14 min',
+      img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'investimento', catLabel: 'Investimento',
+      title: 'Arrendamento de longa duração vs. alojamento local: a conta real',
+      excerpt: 'Comparei os dois cenários num T2 na Foz, 24 meses, todos os custos incluídos. O resultado surpreendeu-me.',
+      date: '08 Abr 2026', read: '11 min',
+      img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'credito', catLabel: 'Crédito',
+      title: 'Taxa fixa, mista ou variável em 2026?',
+      excerpt: 'Com a Euribor a estabilizar, voltou a discussão de qual o melhor regime. Depende — eis o que olhar.',
+      date: '02 Abr 2026', read: '8 min',
+      img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'historias', catLabel: 'História',
+      title: 'A casa que ninguém queria — e o cliente que viu o que faltava',
+      excerpt: 'Uma moradia em Gondomar parada há 18 meses. O que mudou em quatro semanas, com 1.200€ de obras.',
+      date: '25 Mar 2026', read: '6 min',
+      img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'guias', catLabel: 'Guia',
+      title: 'Vender sem mediador: porque é (quase sempre) mais caro',
+      excerpt: 'A poupança aparente nos 5% de comissão raramente compensa o tempo, os erros e o desconto da urgência.',
+      date: '18 Mar 2026', read: '9 min',
+      img: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'mercado', catLabel: 'Mercado',
+      title: 'Habitação acessível em Vila Nova de Gaia: o que mudou',
+      excerpt: 'O programa municipal e o que significa, na prática, para quem procura primeira casa abaixo dos 200k€.',
+      date: '10 Mar 2026', read: '5 min',
+      img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=85&w=900&auto=format&fit=crop',
+    },
+    {
+      cat: 'investimento', catLabel: 'Investimento',
+      title: 'Cinco erros que destroem a rentabilidade de um T1',
+      excerpt: 'Comprei o imóvel certo. Errei tudo o resto. Lições de um caso real, com números abertos.',
+      date: '03 Mar 2026', read: '8 min',
+      img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=85&w=900&auto=format&fit=crop',
+    },
+  ];
+
+  // Render posts
+  const grid = document.getElementById('postsGrid');
+  function render(filter = 'all') {
+    const filtered = filter === 'all' ? POSTS : POSTS.filter(p => p.cat === filter);
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty">Sem artigos nesta categoria — para já.</div>`;
+      document.getElementById('postCount').textContent = '0';
+      return;
+    }
+    grid.innerHTML = filtered.map(p => `
+      <article class="post reveal">
+        <div class="post-img">
+          <span class="cat">${p.catLabel}</span>
+          <img src="${p.img}" alt="" loading="lazy" />
+        </div>
+        <div class="post-meta">
+          <span>${p.date}</span>
+          <span class="dot"></span>
+          <span>${p.read}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+        <div class="footer-row">
+          <div class="author"><div class="avatar-sm">f</div>Fernando Oliveira</div>
+          <span class="arrow">→</span>
+        </div>
+      </article>
+    `).join('');
+    document.getElementById('postCount').textContent = filtered.length;
+    // Re-attach observer
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+  }
+
+  // Reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Filters
+  const filtersEl = document.getElementById('filters');
+  filtersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    filtersEl.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.cat);
+  });
+
+  // Category counts
+  document.querySelectorAll('.count').forEach(c => {
+    const k = c.dataset.c;
+    c.textContent = k === 'all' ? POSTS.length : POSTS.filter(p => p.cat === k).length;
+  });
+
+  render('all');
+</script>
+</body>
+</html>

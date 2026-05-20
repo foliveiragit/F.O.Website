@@ -11,7 +11,7 @@ import {
   BadgePercent, ClipboardList,
   type LucideIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, getYoutubeEmbedUrl } from "@/lib/utils";
 import { C, Serif, MonoLabel, ScrollProgress, Header, Footer } from "./shared";
 import { store } from "./data/store";
 import type { Testimonial, Service, Property, Partner } from "./data/types";
@@ -184,7 +184,7 @@ function HeroSection() {
           transition={{ delay: 1.2, duration: 0.9, ease: [0.2, 0.7, 0.3, 1] }}
           className="mt-20 flex gap-[10px] flex-wrap"
         >
-          {["Reg. BdP nº 4922", "+200 imóveis angariados", "Resposta em 24h"].map((chip) => (
+          {["Reg. BdP nº 4922"].map((chip) => (
             <div
               key={chip}
               className="inline-flex items-center gap-2 px-[14px] py-2 rounded-full text-[12px]"
@@ -544,6 +544,8 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
 }
 
 function PropertyDetailModal({ property, onClose }: { property: Property; onClose: () => void }) {
+  const embedUrl = property.videoUrl ? getYoutubeEmbedUrl(property.videoUrl) : null;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -561,7 +563,17 @@ function PropertyDetailModal({ property, onClose }: { property: Property; onClos
         style={{ width: 640, maxWidth: "100%", maxHeight: "90vh", overflowY: "auto", background: C.bgDeep, borderRadius: 20, border: `1px solid ${C.border}` }}
       >
         <div style={{ position: "relative", width: "100%", aspectRatio: "16/10" }}>
-          <img src={property.img} alt={property.title} className="w-full h-full object-cover" />
+          {embedUrl ? (
+            <iframe
+              src={embedUrl}
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              style={{ width: "100%", height: "100%", border: "none", borderRadius: "20px 20px 0 0" }}
+              title={property.title}
+            />
+          ) : (
+            <img src={property.img} alt={property.title} className="w-full h-full object-cover" />
+          )}
           <button onClick={onClose} style={{ position: "absolute", top: 14, right: 14, width: 36, height: 36, borderRadius: "50%", background: "oklch(0.15 0.01 250 / 0.7)", backdropFilter: "blur(8px)", border: "1px solid oklch(0.55 0.13 65 / 0.25)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: C.cream }}>
             <X size={16} />
           </button>
@@ -809,10 +821,12 @@ function TestimonialsSection() {
                   {testimonials[active].quote}
                 </blockquote>
                 <div className="flex items-center gap-4">
-                  <div
-                    className="w-[52px] h-[52px] rounded-full flex-none bg-cover bg-center"
-                    style={{ backgroundImage: `url('${testimonials[active].avatar}')`, border: `1px solid ${C.border}` }}
-                  />
+                  {testimonials[active].avatar && (
+                    <div
+                      className="w-[52px] h-[52px] rounded-full flex-none bg-cover bg-center"
+                      style={{ backgroundImage: `url('${testimonials[active].avatar}')`, border: `1px solid ${C.border}` }}
+                    />
+                  )}
                   <div>
                     <div className="text-[15px] font-[500]" style={{ color: C.cream }}>{testimonials[active].name}</div>
                     <div className="text-[12px] mt-[3px] tracking-[0.1em] uppercase" style={{ color: C.gold }}>{testimonials[active].role}</div>

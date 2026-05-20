@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2, X, Check, Star, Tag } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Check, Star, Tag, Film, FileText } from "lucide-react";
 import { store, newId } from "../data/store";
 import type { Post, Category } from "../data/types";
 import { useTheme } from "./theme";
@@ -12,7 +12,7 @@ function buildEmpty(cats: Category[]): PostForm {
   return {
     cat: first.id, catLabel: first.label, title: "", excerpt: "",
     date: new Date().toLocaleDateString("pt-PT", { day: "2-digit", month: "short", year: "numeric" }),
-    read: "5 min", img: "", featured: false, body: "",
+    read: "5 min", img: "", featured: false, body: "", type: "text", videoUrl: "",
   };
 }
 
@@ -141,10 +141,30 @@ function Modal({ title, data, cats, onSave, onClose }: { title: string; data: Po
             ))}
           </div>
           <ImageInput label="Imagem do artigo" value={form.img} onChange={(v) => setForm((f) => ({ ...f, img: v }))} aspectRatio="wide" />
-          {/* Body */}
+          {/* Tipo */}
           <div>
-            <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>Conteúdo do artigo</label>
-            <textarea value={form.body ?? ""} onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))} rows={8} placeholder={"Escreva o artigo aqui. Separe parágrafos com uma linha em branco.\n\nSuporta múltiplos parágrafos."} style={{ ...inputStyle, resize: "vertical", lineHeight: 1.6 }}
+            <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>Tipo de artigo</label>
+            <select value={form.type ?? "text"} onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as "text" | "video" }))}
+              style={{ ...inputStyle, cursor: "pointer" }}
+              onFocus={(e) => (e.currentTarget.style.borderColor = T.accent)}
+              onBlur={(e) => (e.currentTarget.style.borderColor = T.border)}>
+              <option value="text">📝 Texto</option>
+              <option value="video">🎬 Vídeo</option>
+            </select>
+          </div>
+          {/* Video URL (only for video) */}
+          {(form.type ?? "text") === "video" && (
+            <div>
+              <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>URL do vídeo (ex: YouTube)</label>
+              <input value={form.videoUrl ?? ""} onChange={(e) => setForm((f) => ({ ...f, videoUrl: e.target.value }))} placeholder="https://www.youtube.com/watch?v=..." style={inputStyle}
+                onFocus={(e) => (e.currentTarget.style.borderColor = T.accent)}
+                onBlur={(e) => (e.currentTarget.style.borderColor = T.border)} />
+            </div>
+          )}
+          {/* Body (always visible) */}
+          <div>
+            <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>{(form.type ?? "text") === "video" ? "Descrição do vídeo (opcional)" : "Conteúdo do artigo"}</label>
+            <textarea value={form.body ?? ""} onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))} rows={8} placeholder={(form.type ?? "text") === "video" ? "Escreva uma descrição para o vídeo. Separe parágrafos com uma linha em branco." : "Escreva o artigo aqui. Separe parágrafos com uma linha em branco.\n\nSuporta múltiplos parágrafos."} style={{ ...inputStyle, resize: "vertical", lineHeight: 1.6 }}
               onFocus={(e) => (e.currentTarget.style.borderColor = T.accent)}
               onBlur={(e) => (e.currentTarget.style.borderColor = T.border)} />
           </div>
@@ -229,8 +249,11 @@ export default function Posts() {
         {visible.map((p, i) => (
           <div key={p.id} style={{ display: "grid", gridTemplateColumns: "1fr 120px 100px 80px 80px", padding: "14px 20px", alignItems: "center", borderBottom: i < visible.length - 1 ? `1px solid ${T.border}` : undefined }}>
             <div style={{ minWidth: 0, paddingRight: 16 }}>
-              <div style={{ fontSize: 13, color: T.text, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.title}</div>
-              <div style={{ fontSize: 11, color: T.faint, marginTop: 2 }}>{p.read}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                {(p.type ?? "text") === "video" ? <Film size={12} style={{ color: T.accent, flexShrink: 0 }} /> : <FileText size={12} style={{ color: T.faint, flexShrink: 0 }} />}
+                <span style={{ fontSize: 13, color: T.text, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.title}</span>
+              </div>
+              <div style={{ fontSize: 11, color: T.faint, marginTop: 2, paddingLeft: 18 }}>{p.read}</div>
             </div>
             <span style={{ display: "inline-flex", alignSelf: "center", padding: "3px 10px", borderRadius: 999, fontSize: 11, background: T.accentBg, color: T.accent, border: `1px solid ${T.accentBorder}`, whiteSpace: "nowrap" }}>{p.catLabel}</span>
             <span style={{ fontSize: 12, color: T.muted }}>{p.date}</span>

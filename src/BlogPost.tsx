@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
 import { C, Serif, ScrollProgress, Header, Footer } from "./shared";
+import { getYoutubeEmbedUrl } from "@/lib/utils";
 import { store } from "./data/store";
 
 function BodyContent({ body }: { body: string }) {
@@ -88,7 +89,7 @@ export default function BlogPost() {
               <span className="w-[3px] h-[3px] rounded-full" style={{ background: C.dim }} />
               <span className="inline-flex items-center gap-[5px]"><Calendar size={11} />{post.date}</span>
               <span className="w-[3px] h-[3px] rounded-full" style={{ background: C.dim }} />
-              <span className="inline-flex items-center gap-[5px]"><Clock size={11} />{post.read} de leitura</span>
+              <span className="inline-flex items-center gap-[5px]"><Clock size={11} />{(post.type ?? "text") === "video" ? "Vídeo" : `${post.read} de leitura`}</span>
             </div>
 
             {/* Title */}
@@ -143,8 +144,30 @@ export default function BlogPost() {
           </div>
         </section>
 
-        {/* ── Hero image ───────────────────────────────────────────── */}
-        {post.img && (
+        {/* ── Hero media (video or image) ─────────────────────────── */}
+        {(post.type ?? "text") === "video" && post.videoUrl ? (
+          <section style={{ background: C.bg }}>
+            <motion.div
+              className="max-w-[1100px] mx-auto px-14"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.7, 0.3, 1] }}
+            >
+              <div
+                className="relative rounded-[20px] overflow-hidden"
+                style={{ aspectRatio: "21/9", background: C.bgDeep, marginTop: 48, border: `1px solid ${C.border}` }}
+              >
+                <iframe
+                  src={(getYoutubeEmbedUrl(post.videoUrl) ?? post.videoUrl)}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                  style={{ width: "100%", height: "100%", border: "none" }}
+                  title={post.title}
+                />
+              </div>
+            </motion.div>
+          </section>
+        ) : post.img ? (
           <section style={{ background: C.bg }}>
             <motion.div
               className="max-w-[1100px] mx-auto px-14"
@@ -164,7 +187,7 @@ export default function BlogPost() {
               </div>
             </motion.div>
           </section>
-        )}
+        ) : null}
 
         {/* ── Body ─────────────────────────────────────────────────── */}
         <section style={{ padding: "72px 0 140px" }}>
@@ -199,7 +222,9 @@ export default function BlogPost() {
                   Em breve
                 </div>
                 <p style={{ color: C.dimS, fontSize: 15, lineHeight: 1.6 }}>
-                  O conteúdo completo deste artigo está a ser preparado. Volte em breve.
+                  {(post.type ?? "text") === "video"
+                    ? "Este vídeo está a ser preparado. Volte em breve."
+                    : "O conteúdo completo deste artigo está a ser preparado. Volte em breve."}
                 </p>
               </div>
             )}

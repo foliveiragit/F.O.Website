@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { C, Serif, MonoLabel, ScrollProgress, Header, Footer } from "./shared";
@@ -29,7 +30,7 @@ function BlogHero() {
             color: C.cream, maxWidth: "14ch", margin: "0 auto",
           }}
         >
-          Conversas <Serif italic style={{ color: C.gold }}>sobre casa</Serif>, em texto.
+          Conversas <Serif italic style={{ color: C.gold }}>sobre casa</Serif>.
         </h1>
         <p
           className="mt-7 mx-auto text-[18px] leading-[1.55] max-w-[60ch]"
@@ -82,6 +83,8 @@ function Filters({ active, onSelect, posts, cats }: { active: string; onSelect: 
 // ─── Featured post ────────────────────────────────────────────────────────────
 
 function FeaturedPost({ post }: { post: Post }) {
+  const isVideo = (post.type ?? "text") === "video";
+
   return (
     <section className="py-[80px]">
       <div className="max-w-[1280px] mx-auto px-14">
@@ -105,13 +108,20 @@ function FeaturedPost({ post }: { post: Post }) {
             >
               Em destaque
             </span>
+            {isVideo && (
+              <div className="absolute inset-0 z-10 flex items-center justify-center">
+                <div className="w-[64px] h-[64px] rounded-full flex items-center justify-center" style={{ background: "oklch(0 0 0 / 0.55)", backdropFilter: "blur(8px)", border: "2px solid oklch(1 0 0 / 0.3)" }}>
+                  <Play size={24} style={{ color: C.cream, marginLeft: 3 }} />
+                </div>
+              </div>
+            )}
             {post.img && <img src={post.img} alt="" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />}
           </div>
           <div className="relative">
             <div className="flex flex-wrap gap-[14px] items-center text-[11px] tracking-[0.16em] uppercase font-[500] mb-[22px]" style={{ color: C.dim }}>
               <span style={{ color: C.gold }}>{post.catLabel}</span>
               <span className="w-[3px] h-[3px] rounded-full" style={{ background: C.dim }} />
-              <span>{post.read} de leitura</span>
+              <span>{isVideo ? "Vídeo" : `${post.read} de leitura`}</span>
               <span className="w-[3px] h-[3px] rounded-full" style={{ background: C.dim }} />
               <span>{post.date}</span>
             </div>
@@ -132,7 +142,7 @@ function FeaturedPost({ post }: { post: Post }) {
               </div>
             </div>
             <Link to={`/blog/${post.id}`} className="inline-flex items-center gap-2 text-[13px] font-[500] transition-all duration-200 hover:gap-[14px]" style={{ color: C.gold }}>
-              Ler artigo completo →
+              {isVideo ? "Ver vídeo →" : "Ler artigo completo →"}
             </Link>
           </div>
         </motion.div>
@@ -146,6 +156,7 @@ function FeaturedPost({ post }: { post: Post }) {
 
 function PostCard({ post, delay = 0 }: { post: Post; delay?: number }) {
   const [hovered, setHovered] = useState(false);
+  const isVideo = (post.type ?? "text") === "video";
 
   return (
     <Link to={`/blog/${post.id}`} style={{ textDecoration: "none", display: "block" }}>
@@ -165,6 +176,13 @@ function PostCard({ post, delay = 0 }: { post: Post; delay?: number }) {
         >
           {post.catLabel}
         </span>
+        {isVideo && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center">
+            <div className="w-[48px] h-[48px] rounded-full flex items-center justify-center" style={{ background: "oklch(0 0 0 / 0.55)", backdropFilter: "blur(8px)", border: "2px solid oklch(1 0 0 / 0.3)" }}>
+              <Play size={18} style={{ color: C.cream, marginLeft: 2 }} />
+            </div>
+          </div>
+        )}
         <img
           src={post.img}
           alt=""
@@ -179,7 +197,7 @@ function PostCard({ post, delay = 0 }: { post: Post; delay?: number }) {
       >
         <span>{post.date}</span>
         <span className="w-[3px] h-[3px] rounded-full" style={{ background: C.dim }} />
-        <span>{post.read}</span>
+        <span>{isVideo ? "Vídeo" : post.read}</span>
       </div>
       <h3
         style={{

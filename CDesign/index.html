@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernando Oliveira — Logo Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1f1b16;
+    }
+    .intro {
+      max-width: 720px; padding: 56px 64px 8px;
+    }
+    .intro h1 {
+      font-family: "Instrument Serif", serif;
+      font-size: 44px; font-weight: 400; margin: 0 0 12px;
+      letter-spacing: -0.01em; line-height: 1.05;
+    }
+    .intro p {
+      font-size: 14px; line-height: 1.55; color: rgba(40,30,20,0.7);
+      margin: 0 0 8px; max-width: 60ch;
+    }
+    .intro .meta {
+      font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(40,30,20,0.5); margin-bottom: 16px;
+    }
+    .palette {
+      display: flex; gap: 10px; margin-top: 22px; align-items: center;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(40,30,20,0.55);
+    }
+    .palette .sw { width: 28px; height: 28px; border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <div class="meta">Fernando Oliveira · Logo system · Direction 01 applied</div>
+    <h1>The wordmark, applied across the site.</h1>
+    <p>Direction 01 — lowercase <em>fernando·oliveira</em>, Space Grotesk Light/Medium with a gold dot separator — taken from the original exploration and rolled out across every surface it has to live on: desktop and mobile headers, footer, an inverted (light-mode) variant, a print business card, an email signature, and a full favicon set down to the 16px tab. The seven-direction exploration is preserved below for reference.</p>
+    <div class="palette">
+      <div class="sw" style="background: oklch(0.18 0.01 250);"></div>
+      <div class="sw" style="background: oklch(0.78 0.14 75);"></div>
+      <div class="sw" style="background: oklch(0.96 0.01 80);"></div>
+      <span>slate · amber · cream</span>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="all.jsx"></script>
+
+  <script type="text/babel">
+    const { DesignCanvas, DCSection, DCArtboard } = window;
+
+    const HERO_COPY = [
+      { tag: '8 Anos · +850 Clientes',         title: 'Consultoria Imobiliária com confiança.' },
+      { tag: 'Crédito · Seguros · Imóveis',     title: 'Encontre a sua casa, sem complicações.' },
+      { tag: 'Registo BdP nº 4922',             title: 'O seu projeto, do início ao fim.' },
+      { tag: 'Porto · Norte de Portugal',       title: 'A próxima casa começa aqui.' },
+      { tag: '+200 Imóveis · Porto',            title: 'Decisões imobiliárias com clareza.' },
+      { tag: '8 anos a acompanhar famílias',    title: 'O seu consultor de confiança no Porto.' },
+      { tag: 'Mediação · Crédito · Seguros',    title: 'Mais do que casas — uma carreira.' },
+    ];
+
+    function App() {
+      const winner = window.LOGO_VARIANTS[0];
+      return (
+        <DesignCanvas>
+          <DCSection
+            id="applied"
+            title="Applied across the site"
+            subtitle="Direction 01 in every surface it has to live in. Click any artboard to expand."
+          >
+            <DCArtboard id="desktop-header" label="Desktop header — hero in context" width={1280} height={420}>
+              <window.MockHeader Logo={winner.Component} tag="8 Anos · +850 Clientes" title="A próxima casa começa aqui." />
+            </DCArtboard>
+            <DCArtboard id="mobile-header" label="Mobile header — 390pt" width={390} height={420}>
+              <window.MobileHeader />
+            </DCArtboard>
+            <DCArtboard id="light" label="Inverted — light-mode variant" width={1280} height={120}>
+              <window.LightSurface />
+            </DCArtboard>
+            <DCArtboard id="footer" label="Footer" width={1280} height={340}>
+              <window.Footer />
+            </DCArtboard>
+            <DCArtboard id="card" label="Business card — front & back" width={960} height={320}>
+              <window.BusinessCard />
+            </DCArtboard>
+            <DCArtboard id="email" label="Email signature" width={680} height={240}>
+              <window.EmailSig />
+            </DCArtboard>
+            <DCArtboard id="favicons" label="Favicon set — 128 / 64 / 32 / 16" width={1280} height={260}>
+              <window.FaviconSet />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="explore"
+            title="Original exploration — for reference"
+            subtitle="All seven directions, in case you want to revisit."
+          >
+            {window.LOGO_VARIANTS.map((v, i) => (
+              <DCArtboard
+                key={v.id}
+                id={v.id}
+                label={`${v.name} — ${v.tag}`}
+                width={960}
+                height={300}
+              >
+                <window.MockHeader
+                  Logo={v.Component}
+                  tag={HERO_COPY[i].tag}
+                  title={HERO_COPY[i].title}
+                />
+              </DCArtboard>
+            ))}
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

@@ -110,10 +110,10 @@ export function Header() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        background: scrolled ? C.headerBg : "transparent",
-        backdropFilter: scrolled ? "blur(20px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-        borderBottom: scrolled ? `1px solid ${C.border}` : "1px solid transparent",
+        background: scrolled || open ? C.headerBg : "transparent",
+        backdropFilter: scrolled || open ? "blur(20px)" : "none",
+        WebkitBackdropFilter: scrolled || open ? "blur(20px)" : "none",
+        borderBottom: scrolled || open ? `1px solid ${C.border}` : "1px solid transparent",
       }}
     >
       <div className="max-w-[1280px] mx-auto px-14 flex items-center justify-between py-[22px]">
@@ -174,7 +174,7 @@ export function Header() {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="lg:hidden overflow-hidden px-14 pb-6"
-            style={{ borderTop: `1px solid ${C.border}` }}
+            style={{ background: C.headerBg, borderTop: `1px solid ${C.border}` }}
           >
             {NAV_LINKS.map((l) => (
               <Link

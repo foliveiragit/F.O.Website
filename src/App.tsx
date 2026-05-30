@@ -437,7 +437,7 @@ function AboutSection() {
             style={{ background: `linear-gradient(135deg, oklch(0.3 0.04 250), oklch(0.25 0.06 65))` }}
           >
             <img
-              src="/perfil.png"
+              src="/foto.png"
               alt="Fernando Oliveira"
               className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
             />

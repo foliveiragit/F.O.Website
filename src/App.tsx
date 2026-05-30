@@ -259,7 +259,29 @@ function Stat({ target, suffix = "", label, desc, delay = 0 }: {
           fontVariantNumeric: "tabular-nums",
         }}
       >
-        {count}{suffix}
+        <span style={{ whiteSpace: "nowrap" }}>
+          {count}
+          {suffix && (
+            <span
+              style={{
+                display: "inline-block",
+                marginLeft: 2,
+                fontFamily: '"Space Grotesk", sans-serif',
+                fontSize: "0.48em",
+                fontWeight: 500,
+                lineHeight: 1,
+                verticalAlign: "0.35em",
+                background: "none",
+                WebkitBackgroundClip: "initial",
+                backgroundClip: "initial",
+                color: C.gold,
+                WebkitTextFillColor: C.gold,
+              }}
+            >
+              {suffix}
+            </span>
+          )}
+        </span>
       </div>
       <div className="mt-2 text-[11px] tracking-[0.24em] uppercase font-[500]" style={{ color: C.dim }}>{label}</div>
       <p className="mt-3 text-[13px] leading-[1.5] max-w-[26ch]" style={{ color: C.dimS }}>{desc}</p>

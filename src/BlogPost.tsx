@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
-import { C, Serif, ScrollProgress, Header, Footer } from "./shared";
+import { C, ScrollProgress, Header, Footer } from "./shared";
 import { getYoutubeEmbedUrl } from "@/lib/utils";
 import { store } from "./data/store";
 

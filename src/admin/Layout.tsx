@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, Outlet, NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, MessageSquare, FileText, Briefcase, Building, Handshake, LogOut, Sun, Moon, Globe } from "lucide-react";
+import { LayoutDashboard, MessageSquare, FileText, Briefcase, Building, Handshake, LogOut, Sun, Moon, Globe, Menu, X } from "lucide-react";
 import { auth, store, applyTheme } from "../data/store";
 import { Wordmark } from "../shared";
 import { useTheme } from "./theme";
@@ -22,6 +22,12 @@ export default function AdminLayout() {
   const nav = useNavigate();
   const T = useTheme();
   const [siteTheme, setSiteThemeState] = useState<"dark" | "light">(store.getSiteTheme);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
   const toggleSiteTheme = () => {
     const next: "dark" | "light" = siteTheme === "dark" ? "light" : "dark";
@@ -32,13 +38,37 @@ export default function AdminLayout() {
 
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: T.bg }}>
+      {/* Mobile top bar */}
+      <header
+        className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between px-4 md:hidden"
+        style={{ background: T.surface, borderBottom: `1px solid ${T.border}` }}
+      >
+        <Wordmark scale={0.7} textColor={T.text} />
+        <button
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+          className="p-2"
+          style={{ color: T.text, background: "none", border: 0, cursor: "pointer" }}
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </header>
+
+      {/* Mobile backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 md:hidden"
+          style={{ background: "oklch(0.1 0.01 250 / 0.6)" }}
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <aside
+        className={`fixed left-0 top-14 z-40 flex h-[calc(100vh-56px)] w-[232px] flex-shrink-0 flex-col transition-transform duration-300 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         style={{
-          width: 232, flexShrink: 0, background: T.surface,
+          background: T.surface,
           borderRight: `1px solid ${T.border}`,
-          display: "flex", flexDirection: "column",
-          position: "sticky", top: 0, height: "100vh",
           boxShadow: T.mode === "light" ? "2px 0 8px oklch(0.4 0.01 250 / 0.06)" : "none",
         }}
       >
@@ -55,6 +85,7 @@ export default function AdminLayout() {
               key={to}
               to={to}
               end={end}
+              onClick={() => setMobileOpen(false)}
               style={({ isActive }) => ({
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "10px 14px", borderRadius: 10, marginBottom: 4,
@@ -115,7 +146,7 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main style={{ flex: 1, padding: "40px 48px", minWidth: 0 }}>
+      <main className="flex-1 min-w-0 px-4 pb-6 pt-[72px] md:px-12 md:pb-10 md:pt-10">
         <Outlet />
       </main>
     </div>

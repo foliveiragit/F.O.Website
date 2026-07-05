@@ -26,10 +26,14 @@ function Modal({
 
   return (
     <div
+      className="p-0 md:p-4"
       style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div style={{ width: 480, maxWidth: "calc(100vw - 32px)", maxHeight: "90vh", overflowY: "auto", background: T.surface, borderRadius: 18, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}>
+      <div
+        className="w-full md:w-[480px] min-h-full md:min-h-0 md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-[18px]"
+        style={{ background: T.surface, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <h2 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 24, color: T.text, margin: 0 }}>{title}</h2>
           <button onClick={onClose} style={{ background: "none", border: 0, cursor: "pointer", color: T.faint, padding: 4 }}>
@@ -82,12 +86,13 @@ export default function Partners() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32 }}>
+      <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-3 md:gap-0 mb-8">
         <div>
           <h1 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 36, color: T.text, marginBottom: 4, letterSpacing: "-0.02em" }}>Parceiros</h1>
           <p style={{ color: T.faint, fontSize: 13 }}>{items.length} parceiro{items.length !== 1 ? "s" : ""}</p>
         </div>
         <button onClick={() => setModal({ mode: "add" })}
+          className="w-full md:w-auto justify-center"
           style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 18px", borderRadius: 999, border: 0, cursor: "pointer", fontFamily: "inherit", background: `linear-gradient(135deg, ${T.accentDeep}, ${T.accent})`, color: "white", fontSize: 13, fontWeight: 600 }}>
           <Plus size={14} /> Adicionar
         </button>
@@ -95,7 +100,7 @@ export default function Partners() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {items.map((p) => (
-          <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 24px", background: T.surface, borderRadius: 14, border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
+          <div key={p.id} className="flex flex-col md:flex-row items-start md:items-center gap-4" style={{ padding: "16px 24px", background: T.surface, borderRadius: 14, border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
             {p.img ? (
               <img src={p.img} alt={p.name} style={{ width: 180, height: 56, borderRadius: 8, objectFit: "contain", flexShrink: 0, border: `1px solid ${T.border}`, background: T.raised }} />
             ) : (
@@ -106,7 +111,7 @@ export default function Partners() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <span style={{ fontSize: 14, fontWeight: 500, color: T.text }}>{p.name}</span>
             </div>
-            <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+            <div className="w-full md:w-auto justify-end" style={{ display: "flex", gap: 6, flexShrink: 0 }}>
               <button onClick={() => setModal({ mode: "edit", item: p })}
                 style={{ padding: 8, borderRadius: 8, border: `1px solid ${T.border}`, background: "transparent", cursor: "pointer", color: T.muted }} title="Editar">
                 <Pencil size={14} />

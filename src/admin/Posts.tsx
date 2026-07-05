@@ -41,9 +41,12 @@ function CatsModal({ onClose, onChanged }: { onClose: () => void; onChanged: (c:
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)" }}
+    <div className="p-0 md:p-4" style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div style={{ width: 420, background: T.surface, borderRadius: 18, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}>
+      <div
+        className="w-full md:w-[420px] min-h-full md:min-h-0 md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-[18px]"
+        style={{ background: T.surface, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <h2 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 24, color: T.text, margin: 0 }}>Categorias</h2>
           <button onClick={onClose} style={{ background: "none", border: 0, cursor: "pointer", color: T.faint, padding: 4 }}><X size={18} /></button>
@@ -97,9 +100,12 @@ function Modal({ title, data, cats, onSave, onClose }: { title: string; data: Po
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)", overflowY: "auto", padding: "40px 0" }}
+    <div className="py-0 md:py-10" style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)", overflowY: "auto" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div style={{ width: 560, background: T.surface, borderRadius: 18, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}>
+      <div
+        className="w-full md:w-[560px] min-h-full md:min-h-0 rounded-none md:rounded-[18px]"
+        style={{ background: T.surface, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <h2 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 24, color: T.text, margin: 0 }}>{title}</h2>
           <button onClick={onClose} style={{ background: "none", border: 0, cursor: "pointer", color: T.faint, padding: 4 }}><X size={18} /></button>
@@ -130,7 +136,7 @@ function Modal({ title, data, cats, onSave, onClose }: { title: string; data: Po
               onBlur={(e) => (e.currentTarget.style.borderColor = T.border)} />
           </div>
           {/* Date + read */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {(["date", "read"] as const).map((key) => (
               <div key={key}>
                 <label style={{ display: "block", fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: T.faint, marginBottom: 6 }}>{key === "date" ? "Data" : "Tempo de leitura"}</label>
@@ -210,16 +216,16 @@ export default function Posts() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 28 }}>
+      <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-3 md:gap-0 mb-7">
         <div>
           <h1 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 36, color: T.text, marginBottom: 4, letterSpacing: "-0.02em" }}>Artigos</h1>
           <p style={{ color: T.faint, fontSize: 13 }}>{items.length} artigo{items.length !== 1 ? "s" : ""}</p>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
-          <button onClick={() => setShowCats(true)} style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 16px", borderRadius: 999, border: `1px solid ${T.border}`, cursor: "pointer", background: "transparent", color: T.muted, fontSize: 13, fontFamily: "inherit" }}>
+        <div className="flex gap-2.5 w-full md:w-auto">
+          <button onClick={() => setShowCats(true)} className="flex-1 md:flex-none justify-center" style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 16px", borderRadius: 999, border: `1px solid ${T.border}`, cursor: "pointer", background: "transparent", color: T.muted, fontSize: 13, fontFamily: "inherit" }}>
             <Tag size={13} /> Categorias
           </button>
-          <button onClick={() => setModal({ mode: "add" })} style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 18px", borderRadius: 999, border: 0, cursor: "pointer", fontFamily: "inherit", background: `linear-gradient(135deg, ${T.accentDeep}, ${T.accent})`, color: "white", fontSize: 13, fontWeight: 600 }}>
+          <button onClick={() => setModal({ mode: "add" })} className="flex-1 md:flex-none justify-center" style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 18px", borderRadius: 999, border: 0, cursor: "pointer", fontFamily: "inherit", background: `linear-gradient(135deg, ${T.accentDeep}, ${T.accent})`, color: "white", fontSize: 13, fontWeight: 600 }}>
             <Plus size={14} /> Novo artigo
           </button>
         </div>
@@ -237,7 +243,7 @@ export default function Posts() {
 
       {/* Table */}
       <div style={{ background: T.surface, borderRadius: 14, border: `1px solid ${T.border}`, overflow: "hidden", boxShadow: T.shadow }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 120px 100px 80px 80px", padding: "10px 20px", borderBottom: `1px solid ${T.border}`, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.faint, fontWeight: 500 }}>
+        <div className="hidden md:grid md:grid-cols-[1fr_120px_100px_80px_80px]" style={{ padding: "10px 20px", borderBottom: `1px solid ${T.border}`, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.faint, fontWeight: 500 }}>
           <span>Título</span><span>Categoria</span><span>Data</span><span>Destaque</span>
           <span style={{ textAlign: "right" }}>Ações</span>
         </div>
@@ -247,7 +253,7 @@ export default function Posts() {
         )}
 
         {visible.map((p, i) => (
-          <div key={p.id} style={{ display: "grid", gridTemplateColumns: "1fr 120px 100px 80px 80px", padding: "14px 20px", alignItems: "center", borderBottom: i < visible.length - 1 ? `1px solid ${T.border}` : undefined }}>
+          <div key={p.id} className="grid grid-cols-1 gap-2 items-start md:grid-cols-[1fr_120px_100px_80px_80px] md:gap-0 md:items-center" style={{ padding: "14px 20px", borderBottom: i < visible.length - 1 ? `1px solid ${T.border}` : undefined }}>
             <div style={{ minWidth: 0, paddingRight: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 {(p.type ?? "text") === "video" ? <Film size={12} style={{ color: T.accent, flexShrink: 0 }} /> : <FileText size={12} style={{ color: T.faint, flexShrink: 0 }} />}

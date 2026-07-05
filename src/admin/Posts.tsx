@@ -44,7 +44,7 @@ function CatsModal({ onClose, onChanged }: { onClose: () => void; onChanged: (c:
     <div className="p-0 md:p-4" style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div
-        className="w-full md:w-[420px] min-h-full md:min-h-0 md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-[18px]"
+        className="w-full md:w-[420px] h-full md:h-auto md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-[18px]"
         style={{ background: T.surface, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>

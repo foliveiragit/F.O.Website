@@ -26,10 +26,14 @@ function Modal({
 
   return (
     <div
+      className="p-0 md:p-4"
       style={{ position: "fixed", inset: 0, background: "oklch(0.1 0.01 250 / 0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div style={{ width: 520, background: T.surface, borderRadius: 18, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}>
+      <div
+        className="w-full md:w-[520px] min-h-full md:min-h-0 md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-[18px]"
+        style={{ background: T.surface, border: `1px solid ${T.border}`, padding: "32px 32px 28px", boxShadow: T.mode === "light" ? "0 16px 48px oklch(0.4 0.01 250 / 0.15)" : "none" }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <h2 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 24, color: T.text, margin: 0 }}>{title}</h2>
           <button onClick={onClose} style={{ background: "none", border: 0, cursor: "pointer", color: T.faint, padding: 4 }}>
@@ -90,12 +94,13 @@ export default function Testimonials() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32 }}>
+      <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-3 md:gap-0 mb-8">
         <div>
           <h1 style={{ fontFamily: '"Instrument Serif", serif', fontSize: 36, color: T.text, marginBottom: 4, letterSpacing: "-0.02em" }}>Testemunhos</h1>
           <p style={{ color: T.faint, fontSize: 13 }}>{items.length} testemunho{items.length !== 1 ? "s" : ""}</p>
         </div>
         <button onClick={() => setModal({ mode: "add" })}
+          className="w-full md:w-auto justify-center"
           style={{ display: "flex", alignItems: "center", gap: 7, padding: "10px 18px", borderRadius: 999, border: 0, cursor: "pointer", fontFamily: "inherit", background: `linear-gradient(135deg, ${T.accentDeep}, ${T.accent})`, color: "white", fontSize: 13, fontWeight: 600 }}>
           <Plus size={14} /> Adicionar
         </button>
@@ -103,20 +108,20 @@ export default function Testimonials() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {items.map((t) => (
-          <div key={t.id} style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "20px 24px", background: T.surface, borderRadius: 14, border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
+          <div key={t.id} className="flex flex-col md:flex-row items-start gap-4 md:gap-4" style={{ padding: "20px 24px", background: T.surface, borderRadius: 14, border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
             {t.avatar ? (
               <img src={t.avatar} alt={t.name} style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover", flexShrink: 0, border: `1px solid ${T.border}` }} />
             ) : (
               <div style={{ width: 44, height: 44, borderRadius: "50%", flexShrink: 0, background: T.raised, border: `1px solid ${T.border}` }} />
             )}
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 14, fontWeight: 500, color: T.text }}>{t.name}</span>
                 <span style={{ fontSize: 11, color: T.faint, letterSpacing: "0.06em" }}>{t.role}</span>
               </div>
               <p style={{ fontSize: 13, color: T.muted, lineHeight: 1.55, margin: 0 }}>"{t.quote}"</p>
             </div>
-            <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+            <div className="w-full md:w-auto justify-end" style={{ display: "flex", gap: 6, flexShrink: 0 }}>
               <button onClick={() => setModal({ mode: "edit", item: t })}
                 style={{ padding: 8, borderRadius: 8, border: `1px solid ${T.border}`, background: "transparent", cursor: "pointer", color: T.muted }} title="Editar">
                 <Pencil size={14} />

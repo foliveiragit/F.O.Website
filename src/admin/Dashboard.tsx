@@ -34,7 +34,7 @@ export default function Dashboard() {
       </h1>
       <p style={{ color: T.faint, fontSize: 13, marginBottom: 40 }}>Bem-vindo ao painel de administração.</p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginBottom: 40 }}>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
         {stats.map(({ label, value, icon: Icon, href }) => (
           <Link key={label} to={href} style={{ textDecoration: "none" }}>
             <div
@@ -74,7 +74,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div style={{ marginTop: 24, display: "flex", gap: 12 }}>
+      <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
         {[
           { label: "Adicionar testemunho", href: "/admin/testimonials" },
           { label: "Adicionar artigo",     href: "/admin/posts" },

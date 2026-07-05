@@ -21,7 +21,7 @@ export default function Login() {
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: T.bg }}>
       <div
         style={{
-          width: 380, padding: "40px 36px", borderRadius: 20,
+          width: 380, maxWidth: "calc(100vw - 32px)", padding: "40px 36px", borderRadius: 20,
           background: T.surface, border: `1px solid ${T.border}`,
           boxShadow: T.mode === "light" ? "0 8px 40px oklch(0.4 0.01 250 / 0.12)" : "0 24px 64px oklch(0.1 0.01 250 / 0.5)",
         }}
